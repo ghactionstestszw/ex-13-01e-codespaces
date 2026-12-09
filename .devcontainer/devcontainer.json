@@ -1,0 +1,18 @@
+{
+  "name": "todo-api",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  // Runs in the prebuild: install dependencies and record when it ran
+  "updateContentCommand": "npm ci && date -u +%s > .devcontainer/.updated-at",
+  // Runs in every new codespace, after it is assigned to you
+  "postCreateCommand": "date -u +%s > .devcontainer/.created-at",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "todo-api", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "vscode": { "extensions": ["dbaeumer.vscode-eslint"] }
+  }
+}
